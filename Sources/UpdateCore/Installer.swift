@@ -8,7 +8,7 @@ public enum Installer {
     public static func unpack(_ archive: URL, release: Release, replacing current: URL, in folder: URL) throws -> URL {
         let digest = SHA256.hash(data: try Data(contentsOf: archive)).map { String(format: "%02x", $0) }.joined()
         guard digest == release.sha256 else {
-            throw UpdateError("Pobrany plik jest uszkodzony (niezgodna suma kontrolna).")
+            throw UpdateError(String(localized: "Pobrany plik jest uszkodzony (niezgodna suma kontrolna)."))
         }
         let unpacked = folder.appendingPathComponent("unpacked")
         try run("/usr/bin/ditto", "-x", "-k", archive.path, unpacked.path)
@@ -16,14 +16,14 @@ public enum Installer {
         try verifySignature(of: app, matches: current)
         guard let new = info(app), let old = info(current),
               new.id == old.id, new.version == release.version, Release.isNewer(new.version, than: old.version) else {
-            throw UpdateError("Pobrany plik nie jest poprawną aktualizacją.")
+            throw UpdateError(String(localized: "Pobrany plik nie jest poprawną aktualizacją."))
         }
         return app
     }
 
     /// Nowa aplikacja musi spełniać wymaganie podpisu obecnej: ten sam identyfikator i certyfikat.
     static func verifySignature(of app: URL, matches current: URL) throws {
-        let failure = UpdateError("Aktualizacja nie ma podpisu autora NuboScroll. Nie została zainstalowana.")
+        let failure = UpdateError(String(localized: "Aktualizacja nie ma podpisu autora NuboScroll. Nie została zainstalowana."))
         var requirement: SecRequirement?
         guard let installed = staticCode(current), let new = staticCode(app),
               SecCodeCopyDesignatedRequirement(installed, [], &requirement) == errSecSuccess, let requirement
@@ -35,7 +35,7 @@ public enum Installer {
     public static func replace(_ current: URL, with app: URL, backup: URL) throws {
         let files = FileManager.default
         do { try files.moveItem(at: current, to: backup) } catch {
-            throw UpdateError("Nie można podmienić aplikacji. Przenieś NuboScroll do folderu Aplikacje i spróbuj ponownie.")
+            throw UpdateError(String(localized: "Nie można podmienić aplikacji. Przenieś NuboScroll do folderu Aplikacje i spróbuj ponownie."))
         }
         do { try files.moveItem(at: app, to: current) } catch {
             try? files.moveItem(at: backup, to: current)   // przywróć poprzednią wersję
@@ -65,6 +65,6 @@ public enum Installer {
         process.standardError = FileHandle.nullDevice
         try process.run()
         process.waitUntilExit()
-        guard process.terminationStatus == 0 else { throw UpdateError("Nie udało się rozpakować aktualizacji.") }
+        guard process.terminationStatus == 0 else { throw UpdateError(String(localized: "Nie udało się rozpakować aktualizacji.")) }
     }
 }

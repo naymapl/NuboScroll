@@ -15,13 +15,13 @@ enum Access {
 
     static var steps: String {
         if #available(macOS 27.3, *) {
-            return """
-            1. Kliknij + pod listą i wybierz NuboScroll.
-            2. Kliknij szary przycisk po lewej (obejście ochrony), nie wybór pojedynczych aplikacji.
-            3. Kliknij OK przy każdej z 5 pozycji, potem przycisk na dole.
-            """
+            return [
+                String(localized: "1. Kliknij + pod listą i wybierz NuboScroll."),
+                String(localized: "2. Kliknij szary przycisk po lewej (obejście ochrony), nie wybór pojedynczych aplikacji."),
+                String(localized: "3. Kliknij OK przy każdej z 5 pozycji, potem przycisk na dole."),
+            ].joined(separator: "\n")
         }
-        return "Włącz NuboScroll na liście w „Dostępności”."
+        return String(localized: "Włącz NuboScroll na liście w „Dostępności”.")
     }
 
     private static func check(prompt: Bool) -> Bool {

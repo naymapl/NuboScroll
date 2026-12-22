@@ -80,7 +80,7 @@ final class Updater: ObservableObject {
     }
 
     func install(_ release: Release) {
-        phase = .working("Pobieranie…")
+        phase = .working(String(localized: "Pobieranie…"))
         Task {
             let files = FileManager.default
             let folder = files.temporaryDirectory.appendingPathComponent("NuboScroll-\(UUID().uuidString)")
@@ -90,7 +90,7 @@ final class Updater: ObservableObject {
                 try Self.requireOK(response)
                 let archive = folder.appendingPathComponent(Self.archiveName)
                 try files.moveItem(at: download, to: archive)
-                phase = .working("Sprawdzanie i instalowanie…")
+                phase = .working(String(localized: "Sprawdzanie i instalowanie…"))
                 let current = Bundle.main.bundleURL
                 try await Task.detached {
                     let app = try Installer.unpack(archive, release: release, replacing: current, in: folder)
@@ -111,7 +111,7 @@ final class Updater: ObservableObject {
         process.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; rm -rf \"$3\"; /usr/bin/open \"$2\"", "sh",
                              "\(ProcessInfo.processInfo.processIdentifier)", Bundle.main.bundleURL.path, folder.path]
         do { try process.run() } catch {
-            phase = .failed("Aktualizacja jest gotowa. Uruchom NuboScroll ponownie.")
+            phase = .failed(String(localized: "Aktualizacja jest gotowa. Uruchom NuboScroll ponownie."))
             return
         }
         NSApp.terminate(nil)
@@ -128,14 +128,14 @@ final class Updater: ObservableObject {
 
     private static func requireOK(_ response: URLResponse) throws {
         guard let status = (response as? HTTPURLResponse)?.statusCode, status != 200 else { return }
-        throw UpdateError("GitHub odpowiedział błędem \(status). Spróbuj później.")
+        throw UpdateError(String(localized: "GitHub odpowiedział błędem \(status). Spróbuj później."))
     }
 
     private func showWindow() {
         if window == nil {
             let hosting = NSHostingController(rootView: UpdateView(updater: self))
             let w = NSWindow(contentViewController: hosting)
-            w.title = "Aktualizacja NuboScroll"
+            w.title = String(localized: "Aktualizacja NuboScroll")
             w.styleMask = [.titled, .fullSizeContentView]
             w.titlebarAppearsTransparent = true
             w.titleVisibility = .hidden
@@ -198,19 +198,19 @@ struct UpdateView: View {
 
     private var title: String {
         switch updater.phase {
-        case .idle, .checking: "Sprawdzanie aktualizacji"
-        case .upToDate: "Masz najnowszą wersję"
-        case .offer(let release): "NuboScroll \(release.version) jest gotowy"
-        case .working: "Aktualizowanie"
-        case .failed: "Nie udało się"
+        case .idle, .checking: String(localized: "Sprawdzanie aktualizacji")
+        case .upToDate: String(localized: "Masz najnowszą wersję")
+        case .offer(let release): String(localized: "NuboScroll \(release.version) jest gotowy")
+        case .working: String(localized: "Aktualizowanie")
+        case .failed: String(localized: "Nie udało się")
         }
     }
 
     private var subtitle: String {
         switch updater.phase {
-        case .idle, .checking: "Łączenie z GitHubem…"
+        case .idle, .checking: String(localized: "Łączenie z GitHubem…")
         case .upToDate: "NuboScroll \(Updater.version)"
-        case .offer: "Masz wersję \(Updater.version). Program sam uruchomi się ponownie."
+        case .offer: String(localized: "Masz wersję \(Updater.version). Program sam uruchomi się ponownie.")
         case .working(let step): step
         case .failed(let reason): reason
         }

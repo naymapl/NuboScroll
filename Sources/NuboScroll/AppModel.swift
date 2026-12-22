@@ -4,13 +4,13 @@ import ServiceManagement
 import UniformTypeIdentifiers
 
 struct Preset: Identifiable {
-    let id: String
+    let id, name: String
     let speed, smoothness: Double
 
     static let all = [
-        Preset(id: "Precyzyjny", speed: 0.35, smoothness: 0.25),
-        Preset(id: "Zrównoważony", speed: 0.5, smoothness: 0.5),
-        Preset(id: "Jedwabisty", speed: 0.6, smoothness: 0.85),
+        Preset(id: "precise", name: String(localized: "Precyzyjny"), speed: 0.35, smoothness: 0.25),
+        Preset(id: "balanced", name: String(localized: "Zrównoważony"), speed: 0.5, smoothness: 0.5),
+        Preset(id: "silky", name: String(localized: "Jedwabisty"), speed: 0.6, smoothness: 0.85),
     ]
 }
 
@@ -108,8 +108,8 @@ final class AppModel: ObservableObject {
         panel.allowedContentTypes = [.applicationBundle]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Dodaj"
-        panel.message = "Wybierz aplikacje, w których rolka ma działać po staremu."
+        panel.prompt = String(localized: "Dodaj")
+        panel.message = String(localized: "Wybierz aplikacje, w których rolka ma działać po staremu.")
         guard panel.runModal() == .OK else { return }
         for url in panel.urls {
             if let id = Bundle(url: url)?.bundleIdentifier { setExcluded(id, true) }
@@ -121,7 +121,7 @@ final class AppModel: ObservableObject {
     func refreshLogin() {
         let status = SMAppService.mainApp.status
         opensAtLogin = status == .enabled || status == .requiresApproval
-        loginNote = status == .requiresApproval ? "Potwierdź w Ustawieniach systemowych." : nil
+        loginNote = status == .requiresApproval ? String(localized: "Potwierdź w Ustawieniach systemowych.") : nil
     }
 
     func setOpensAtLogin(_ value: Bool) {
@@ -130,7 +130,7 @@ final class AppModel: ObservableObject {
             refreshLogin()
         } catch {
             refreshLogin()
-            loginNote = "Nie udało się: \(error.localizedDescription)"
+            loginNote = String(localized: "Nie udało się: \(error.localizedDescription)")
         }
         if SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
     }

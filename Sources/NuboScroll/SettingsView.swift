@@ -51,10 +51,10 @@ struct StatusLine: View {
     let status: AppModel.Status
     var body: some View {
         let (text, color): (String, Color) = switch status {
-        case .active: ("Działa", .green)
-        case .off: ("Wyłączone", .secondary)
-        case .needsAccess: ("Czeka na zgodę", .orange)
-        case .failed: ("Nie udało się włączyć", .red)
+        case .active: (String(localized: "Działa"), .green)
+        case .off: (String(localized: "Wyłączone"), .secondary)
+        case .needsAccess: (String(localized: "Czeka na zgodę"), .orange)
+        case .failed: (String(localized: "Nie udało się włączyć"), .red)
         }
         HStack(spacing: 6) {
             Circle().fill(color).frame(width: 7, height: 7)
@@ -103,7 +103,7 @@ private struct MotionCard: View {
 
                 HStack(spacing: 7) {
                     ForEach(Preset.all) { preset in
-                        Button(preset.id) { withAnimation(.snappy) { model.apply(preset) } }
+                        Button(preset.name) { withAnimation(.snappy) { model.apply(preset) } }
                             .buttonStyle(PillButtonStyle(prominent: model.matches(preset)))
                             .accessibilityAddTraits(model.matches(preset) ? .isSelected : [])
                     }
@@ -118,8 +118,8 @@ struct MotionSliders: View {
     @ObservedObject var model: AppModel
     var body: some View {
         VStack(spacing: 11) {
-            NuboSlider(title: "Szybkość", value: "\(Int(model.tuning.pointsPerNotch.rounded())) pt", position: $model.speed)
-            NuboSlider(title: "Płynność", value: "\(Int((model.smoothness * 100).rounded()))%", position: $model.smoothness)
+            NuboSlider(title: String(localized: "Szybkość"), value: "\(Int(model.tuning.pointsPerNotch.rounded())) pt", position: $model.speed)
+            NuboSlider(title: String(localized: "Płynność"), value: "\(Int((model.smoothness * 100).rounded()))%", position: $model.smoothness)
         }
         .font(.system(size: 13))
     }
@@ -154,7 +154,7 @@ private struct SamplePage: View {
                 let rect = CGRect(x: 16, y: y, width: w * width, height: height)
                 context.fill(Path(roundedRect: rect, cornerRadius: min(height / 2, 10)), with: .color(.primary.opacity(opacity)))
             }
-            context.draw(Text("Strona \(index + 1)").font(.system(size: 13, weight: .semibold)), at: CGPoint(x: 16, y: 22), anchor: .leading)
+            context.draw(Text(String(localized: "Strona \(index + 1)")).font(.system(size: 13, weight: .semibold)), at: CGPoint(x: 16, y: 22), anchor: .leading)
             for i in 0..<4 { bar(42 + Double(i) * 15, Self.widths[(i + index) % 6], 6, 0.10) }
             let picture = CGRect(x: 16, y: 108, width: w, height: 74)
             context.fill(Path(roundedRect: picture, cornerRadius: 10),

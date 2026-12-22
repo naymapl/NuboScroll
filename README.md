@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14+">
   <img src="https://img.shields.io/badge/Apple%20Silicon-M1%2B-555555" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white" alt="Swift i SwiftUI">
-  <img src="https://img.shields.io/badge/j%C4%99zyk-PL-38bdf8" alt="Język polski">
+  <img src="https://img.shields.io/badge/j%C4%99zyk-PL%20%7C%20EN-38bdf8" alt="Polski i angielski">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-0a7ebf" alt="Licencja MIT"></a>
 </p>
 
@@ -37,6 +37,7 @@
 - **Klawisze.** Przytrzymany <kbd>⌥ Option</kbd> przywraca zwykłą rolkę, a <kbd>⇧ Shift</kbd> przewija w bok.
 - **Gładzik i Magic Mouse** działają bez zmian.
 - **Aktualizacje** z GitHuba, instalowane dopiero po Twojej zgodzie.
+- **Po polsku i angielsku.** Język wybiera się sam według ustawień systemu.
 
 ## Instalacja
 
@@ -77,7 +78,22 @@ Sources/
 
 ## English
 
-**NuboScroll** is a small macOS menu bar app that turns stepped mouse wheel scrolling into smooth motion. It adapts to how fast you spin the wheel, supports per-app exclusions and leaves trackpads alone. The interface is in Polish. Requires macOS 14 or later on Apple silicon. The app is not notarized: on first launch use **System Settings → Privacy & Security → Open Anyway**, then grant Accessibility access (**System & App Protection Override** on macOS 27.3 and later).
+**NuboScroll** is a small macOS menu bar app that turns stepped mouse wheel scrolling into smooth motion.
+
+![NuboScroll settings window with a motion chart, sliders and a list of exceptions](docs/screenshot-en.png)
+
+- Slow turns move in small, precise steps; a fast spin glides further. Turning the wheel back stops the glide at once.
+- Speed and smoothness sliders, three presets and a place to try them.
+- Exceptions for apps that should keep the regular wheel, such as games.
+- Hold <kbd>⌥ Option</kbd> for the regular wheel, <kbd>⇧ Shift</kbd> to scroll sideways. Trackpads and Magic Mouse are left alone.
+- No data collection. The only network use is checking GitHub for updates, which you can turn off.
+
+**Install:** download `NuboScroll.zip` from the [latest release](https://github.com/naymapl/NuboScroll/releases/latest), move the app to Applications and open it. It is not notarized, so macOS blocks it at first: go to **System Settings → Privacy & Security** and click **Open Anyway**. Then grant access:
+
+- **macOS 27.3 and later:** Privacy & Security → **System & App Protection Override** → **+** → NuboScroll → **Override System Protections** (not Choose Apps), then **OK** beside each item and the button at the bottom.
+- **Earlier versions:** Privacy & Security → **Accessibility** → turn on NuboScroll.
+
+Requires macOS 14 or later on Apple silicon. Tested on macOS 27.3. The app follows your system language: Polish or English.
 
 ## Licencja
 

@@ -19,13 +19,13 @@ public struct Release: Equatable, Sendable {
             let tag_name: String, html_url: URL, body: String?, assets: [Asset]
         }
         guard let payload = try? JSONDecoder().decode(Payload.self, from: data) else {
-            throw UpdateError("GitHub odesłał nieoczekiwaną odpowiedź.")
+            throw UpdateError(String(localized: "GitHub odesłał nieoczekiwaną odpowiedź."))
         }
         let body = payload.body ?? ""
         guard let asset = payload.assets.first(where: { $0.name == assetName }),
               asset.browser_download_url.scheme == "https",
               let sum = body.firstMatch(of: #/SHA-256:\s*`?([0-9a-fA-F]{64})\b/#) else {
-            throw UpdateError("Najnowsze wydanie nie zawiera poprawnej aktualizacji.")
+            throw UpdateError(String(localized: "Najnowsze wydanie nie zawiera poprawnej aktualizacji."))
         }
         version = payload.tag_name.hasPrefix("v") ? String(payload.tag_name.dropFirst()) : payload.tag_name
         page = payload.html_url

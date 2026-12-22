@@ -1,0 +1,78 @@
+/* Angielskie teksty. Kluczem jest tekst polski z kodu. Kompletność sprawdza scripts/check-strings.sh. */
+
+/* Zgoda systemu */
+"Jeszcze jedna zgoda" = "One more permission";
+"1. Kliknij + pod listą i wybierz NuboScroll." = "1. Click + below the list and choose NuboScroll.";
+"2. Kliknij szary przycisk po lewej (obejście ochrony), nie wybór pojedynczych aplikacji." = "2. Click the gray button on the left (Override System Protections), not Choose Apps.";
+"3. Kliknij OK przy każdej z 5 pozycji, potem przycisk na dole." = "3. Click OK beside each of the 5 items, then the button at the bottom.";
+"Włącz NuboScroll na liście w „Dostępności”." = "Turn on NuboScroll in the Accessibility list.";
+"Otwórz ustawienia" = "Open Settings";
+
+/* Stan i menu */
+"Płynne przewijanie" = "Smooth scrolling";
+"Działa" = "On";
+"Wyłączone" = "Off";
+"Czeka na zgodę" = "Waiting for permission";
+"Nie udało się włączyć" = "Could not turn on";
+"Działaj w: %@" = "Use in %@";
+"Ustawienia…" = "Settings…";
+"Sprawdź aktualizacje…" = "Check for Updates…";
+"Zakończ NuboScroll" = "Quit NuboScroll";
+
+/* Ruch */
+"NuboScroll" = "NuboScroll";
+"Zwykła rolka" = "Regular wheel";
+"Wykres ruchu: skoki rolki i płynny ruch NuboScroll" = "Motion chart: wheel steps and NuboScroll’s smooth motion";
+"Precyzyjny" = "Precise";
+"Zrównoważony" = "Balanced";
+"Jedwabisty" = "Silky";
+"Szybkość" = "Speed";
+"Płynność" = "Smoothness";
+"Wypróbuj" = "Try it";
+"Przewijaj wolno, potem szybko." = "Scroll slowly, then fast.";
+"Strona %lld" = "Page %lld";
+
+/* Wyjątki */
+"Wyjątki" = "Exceptions";
+"Tu rolka działa po staremu, np. w grach." = "The wheel works as usual here, e.g. in games.";
+"Brak wyjątków" = "No exceptions";
+"Dodaj…" = "Add…";
+"Dodaj" = "Add";
+"Wybierz aplikacje, w których rolka ma działać po staremu." = "Choose apps where the wheel should work as usual.";
+"Usuń z wyjątków" = "Remove from exceptions";
+"Usuń %@ z wyjątków" = "Remove %@ from exceptions";
+
+/* Ogólne */
+"Ogólne" = "General";
+"Uruchamiaj przy logowaniu" = "Open at login";
+"Potwierdź w Ustawieniach systemowych." = "Confirm in System Settings.";
+"Nie udało się: %@" = "Something went wrong: %@";
+"Sprawdzaj aktualizacje" = "Check for updates";
+"Teraz" = "Now";
+"Zwykła rolka na chwilę" = "Regular wheel while held";
+"Przewijanie w bok" = "Scroll sideways";
+
+/* Aktualizacje */
+"Aktualizacja NuboScroll" = "NuboScroll Update";
+"Sprawdzanie aktualizacji" = "Checking for updates";
+"Łączenie z GitHubem…" = "Contacting GitHub…";
+"Masz najnowszą wersję" = "You’re up to date";
+"NuboScroll %@ jest gotowy" = "NuboScroll %@ is available";
+"Masz wersję %@. Program sam uruchomi się ponownie." = "You have version %@. The app will restart by itself.";
+"Pomiń tę wersję" = "Skip This Version";
+"Później" = "Later";
+"Zainstaluj" = "Install";
+"OK" = "OK";
+"Aktualizowanie" = "Updating";
+"Pobieranie…" = "Downloading…";
+"Sprawdzanie i instalowanie…" = "Verifying and installing…";
+"Nie udało się" = "Something went wrong";
+"Aktualizacja jest gotowa. Uruchom NuboScroll ponownie." = "The update is ready. Reopen NuboScroll.";
+"GitHub odpowiedział błędem %lld. Spróbuj później." = "GitHub answered with error %lld. Try again later.";
+"GitHub odesłał nieoczekiwaną odpowiedź." = "GitHub sent an unexpected answer.";
+"Najnowsze wydanie nie zawiera poprawnej aktualizacji." = "The latest release does not contain a valid update.";
+"Pobrany plik jest uszkodzony (niezgodna suma kontrolna)." = "The downloaded file is damaged (checksum mismatch).";
+"Pobrany plik nie jest poprawną aktualizacją." = "The downloaded file is not a valid update.";
+"Aktualizacja nie ma podpisu autora NuboScroll. Nie została zainstalowana." = "The update is not signed by the author of NuboScroll. It was not installed.";
+"Nie udało się rozpakować aktualizacji." = "Could not unpack the update.";
+"Nie można podmienić aplikacji. Przenieś NuboScroll do folderu Aplikacje i spróbuj ponownie." = "Could not replace the app. Move NuboScroll to the Applications folder and try again.";

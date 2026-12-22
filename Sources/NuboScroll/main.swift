@@ -18,15 +18,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         top.view = panel
         menu.addItem(top)
         menu.addItem(.separator())
-        let settings = NSMenuItem(title: "Ustawienia…", action: #selector(showSettings), keyEquivalent: ",")
+        let settings = NSMenuItem(title: String(localized: "Ustawienia…"), action: #selector(showSettings), keyEquivalent: ",")
         settings.target = self
         settings.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)
         menu.addItem(settings)
-        let update = NSMenuItem(title: "Sprawdź aktualizacje…", action: #selector(checkForUpdates), keyEquivalent: "")
+        let update = NSMenuItem(title: String(localized: "Sprawdź aktualizacje…"), action: #selector(checkForUpdates), keyEquivalent: "")
         update.target = self
         update.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
         menu.addItem(update)
-        let quit = NSMenuItem(title: "Zakończ NuboScroll", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = NSMenuItem(title: String(localized: "Zakończ NuboScroll"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quit)
         statusItem.menu = menu

@@ -5,7 +5,7 @@
 <key>CFBundleName</key><string>NuboScroll</string>
 <key>CFBundleExecutable</key><string>NuboScroll</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleDevelopmentRegion</key><string>pl</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleShortVersionString</key><string>0.3.1</string>
 <key>CFBundleVersion</key><string>5</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
