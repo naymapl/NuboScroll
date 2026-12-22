@@ -10,6 +10,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/naymapl/NuboScroll/releases/latest"><img src="https://img.shields.io/github/v/release/naymapl/NuboScroll?label=wersja&color=6b73fa" alt="Najnowsza wersja"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-M1%2B-555555" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white" alt="Swift i SwiftUI">
+  <img src="https://img.shields.io/badge/j%C4%99zyk-PL-38bdf8" alt="Język polski">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-0a7ebf" alt="Licencja MIT"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/naymapl/NuboScroll/releases/latest"><b>⬇︎ Pobierz NuboScroll dla macOS</b></a>
   &nbsp;·&nbsp;
   <a href="#instalacja">Instalacja</a>
