@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+.DS_Store
+Design/
+*.p12
+*.pem
