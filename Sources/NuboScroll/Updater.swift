@@ -13,7 +13,14 @@ final class Updater: ObservableObject {
     private static let feed = URL(string: "https://api.github.com/repos/naymapl/NuboScroll/releases/latest")!
     private static let archiveName = "NuboScroll.zip"
 
-    @Published private(set) var phase = Phase.idle
+    @Published private(set) var phase = Phase.idle {
+        didSet {
+            // Każdy etap ma inną wysokość: okno rośnie od środka, a nie w dół.
+            guard phase != oldValue, let window else { return }
+            let middle = CGPoint(x: window.frame.midX, y: window.frame.midY)
+            DispatchQueue.main.async { [weak self] in self?.window?.fitContent(around: middle) }
+        }
+    }
     @Published var automatic: Bool { didSet { defaults.set(automatic, forKey: "autoUpdateCheck") } }
 
     private let defaults = UserDefaults.standard
@@ -127,7 +134,6 @@ final class Updater: ObservableObject {
     private func showWindow() {
         if window == nil {
             let hosting = NSHostingController(rootView: UpdateView(updater: self))
-            hosting.sizingOptions = .preferredContentSize
             let w = NSWindow(contentViewController: hosting)
             w.title = "Aktualizacja NuboScroll"
             w.styleMask = [.titled, .fullSizeContentView]
@@ -135,7 +141,7 @@ final class Updater: ObservableObject {
             w.titleVisibility = .hidden
             w.isMovableByWindowBackground = true
             w.isReleasedWhenClosed = false
-            w.center()
+            w.fitContent()
             window = w
         }
         NSApp.activate(ignoringOtherApps: true)

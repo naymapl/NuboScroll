@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             w.isMovableByWindowBackground = false
             w.isReleasedWhenClosed = false
             w.delegate = self
-            w.center()
+            w.fitContent()
             window = w
         }
         NSApp.activate(ignoringOtherApps: true)
