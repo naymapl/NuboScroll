@@ -38,6 +38,7 @@ final class AppModel: ObservableObject {
     @Published var enabled: Bool { didSet { defaults.set(enabled, forKey: "enabled"); refresh() } }
     @Published var speed: Double { didSet { defaults.set(speed, forKey: "speed"); applyTuning() } }
     @Published var smoothness: Double { didSet { defaults.set(smoothness, forKey: "smoothness"); applyTuning() } }
+    @Published private(set) var natural = true
     @Published private(set) var excluded: [ExcludedApp] = []
     @Published private(set) var trusted = Access.granted
     @Published private(set) var running = false
@@ -77,6 +78,7 @@ final class AppModel: ObservableObject {
     func refresh() {
         let now = Access.granted
         if trusted != now { trusted = now }
+        refreshDirection()
         if enabled && now { engine.start() } else { engine.stop() }
         if running != engine.isRunning { running = engine.isRunning }
     }
@@ -90,6 +92,21 @@ final class AppModel: ObservableObject {
     }
 
     private func applyTuning() { engine.tuning = tuning }
+
+    // MARK: Kierunek
+
+    /// Dopóki użytkownik sam nie wybierze, rolka ma kierunek z Ustawień systemowych.
+    func setNatural(_ value: Bool) {
+        defaults.set(value, forKey: "naturalDirection")
+        refreshDirection()
+    }
+
+    private func refreshDirection() {
+        let system = defaults.object(forKey: "com.apple.swipescrolldirection") as? Bool ?? true
+        let wanted = defaults.object(forKey: "naturalDirection") as? Bool ?? system
+        if natural != wanted { natural = wanted }
+        engine.reversed = wanted != system
+    }
 
     // MARK: Wyjątki
 

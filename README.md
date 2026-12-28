@@ -33,6 +33,7 @@
 - **Dopasowuje się do ręki.** Wolny obrót daje mały, dokładny krok, a szybkie zakręcenie dłuższy ślizg.
 - **Hamuje od razu.** Ruch rolką w przeciwną stronę natychmiast zatrzymuje ślizg.
 - **Dwa suwaki:** szybkość i płynność, do tego trzy gotowe ustawienia i miejsce do wypróbowania.
+- **Kierunek rolki** niezależny od gładzika: naturalny albo tradycyjny. Na początku taki jak w systemie.
 - **Wyjątki.** W wybranych aplikacjach, np. w grach, rolka działa po staremu.
 - **Klawisze.** Przytrzymany <kbd>⌥ Option</kbd> przywraca zwykłą rolkę, a <kbd>⇧ Shift</kbd> przewija w bok.
 - **Gładzik i Magic Mouse** działają bez zmian.
@@ -84,6 +85,7 @@ Sources/
 
 - Slow turns move in small, precise steps; a fast spin glides further. Turning the wheel back stops the glide at once.
 - Speed and smoothness sliders, three presets and a place to try them.
+- Wheel direction separate from the trackpad: natural or traditional. It follows the system setting until you change it.
 - Exceptions for apps that should keep the regular wheel, such as games.
 - Hold <kbd>⌥ Option</kbd> for the regular wheel, <kbd>⇧ Shift</kbd> to scroll sideways. Trackpads and Magic Mouse are left alone.
 - No data collection. The only network use is checking GitHub for updates, which you can turn off.

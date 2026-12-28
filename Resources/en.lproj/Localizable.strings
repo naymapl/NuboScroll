@@ -28,6 +28,8 @@
 "Jedwabisty" = "Silky";
 "Szybkość" = "Speed";
 "Płynność" = "Smoothness";
+"Naturalny kierunek rolki" = "Natural wheel direction";
+"Treść podąża za palcem, jak na gładziku. Nie zmienia gładzika." = "Content follows your finger, as on a trackpad. The trackpad is not affected.";
 "Wypróbuj" = "Try it";
 "Przewijaj wolno, potem szybko." = "Scroll slowly, then fast.";
 "Strona %lld" = "Page %lld";

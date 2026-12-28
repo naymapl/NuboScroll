@@ -53,6 +53,21 @@ final class ScrollCoreTests: XCTestCase {
         XCTAssertEqual(frames.reduce(0, +), -Int(tuning.pointsPerNotch.rounded()))
     }
 
+    func testDirectionFollowsDeliveredValueNotRaw() {
+        for raw: Int64 in [2, -2] {
+            XCTAssertEqual(WheelReading(raw: raw, lines: 1, fixed: 0.1).notches(reversed: false), 2)
+            XCTAssertEqual(WheelReading(raw: raw, lines: -1, fixed: -0.1).notches(reversed: false), -2)
+            XCTAssertEqual(WheelReading(raw: raw, lines: 1, fixed: 0.1).notches(reversed: true), -2)
+            XCTAssertEqual(WheelReading(raw: raw, lines: 0, fixed: -0.1).notches(reversed: true), 2)
+        }
+    }
+
+    func testReadingCountsNotches() {
+        XCTAssertEqual(WheelReading(raw: 0, lines: 7, fixed: 7).notches(reversed: false), 1)
+        XCTAssertEqual(WheelReading(raw: -9, lines: -30, fixed: -30).notches(reversed: false), -4)
+        XCTAssertEqual(WheelReading(raw: 0, lines: 0, fixed: 0).notches(reversed: true), 0)
+    }
+
     func testRandomInputNeverGoesBackwardsAndAlwaysStops() {
         var rng = SystemRandomNumberGenerator()
         for _ in 0..<300 {

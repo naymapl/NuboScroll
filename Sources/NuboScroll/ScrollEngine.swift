@@ -9,6 +9,7 @@ final class ScrollEngine: NSObject {
     private struct Shared {
         var tuning = ScrollTuning()
         var excluded: Set<String> = []
+        var reversed = false
         var needsLinkRebuild = false
     }
 
@@ -34,6 +35,11 @@ final class ScrollEngine: NSObject {
     var tuning: ScrollTuning {
         get { shared.withLock { $0.tuning } }
         set { shared.withLock { $0.tuning = newValue } }
+    }
+    /// Kierunek przeciwny do ustawionego w systemie.
+    var reversed: Bool {
+        get { shared.withLock { $0.reversed } }
+        set { shared.withLock { $0.reversed = newValue } }
     }
     var excluded: Set<String> {
         get { shared.withLock { $0.excluded } }
@@ -139,9 +145,10 @@ final class ScrollEngine: NSObject {
               event.getIntegerValueField(.eventSourceUserData) != Self.marker else { return pass }
 
         let continuous = event.getIntegerValueField(.scrollWheelEventIsContinuous) != 0
-        let y = notches(event, raw: 178, lines: .scrollWheelEventDeltaAxis1, fixed: .scrollWheelEventFixedPtDeltaAxis1)
-        let x = notches(event, raw: 177, lines: .scrollWheelEventDeltaAxis2, fixed: .scrollWheelEventFixedPtDeltaAxis2)
         if continuous { return pass }      // gładzik i Magic Mouse bez zmian
+        let reversed = self.reversed
+        let y = reading(event, raw: 178, lines: .scrollWheelEventDeltaAxis1, fixed: .scrollWheelEventFixedPtDeltaAxis1).notches(reversed: reversed)
+        let x = reading(event, raw: 177, lines: .scrollWheelEventDeltaAxis2, fixed: .scrollWheelEventFixedPtDeltaAxis2).notches(reversed: reversed)
 
         // Option = zwykła rolka; Control i Command to skróty powiększania.
         let flags = event.flags
@@ -183,14 +190,9 @@ final class ScrollEngine: NSObject {
         return nil
     }
 
-    /// Liczba ząbków bez systemowego przyspieszenia (jeśli system ją podaje).
-    private func notches(_ e: CGEvent, raw: UInt32, lines: CGEventField, fixed: CGEventField) -> Double {
-        let value = Double(e.getIntegerValueField(CGEventField(rawValue: raw)!))
-        if value != 0 { return min(max(value, -4), 4) }
-        let line = e.getIntegerValueField(lines)
-        if line != 0 { return line > 0 ? 1 : -1 }
-        let f = e.getDoubleValueField(fixed)
-        return f == 0 ? 0 : (f > 0 ? 1 : -1)
+    private func reading(_ e: CGEvent, raw: UInt32, lines: CGEventField, fixed: CGEventField) -> WheelReading {
+        WheelReading(raw: e.getIntegerValueField(CGEventField(rawValue: raw)!),
+                     lines: e.getIntegerValueField(lines), fixed: e.getDoubleValueField(fixed))
     }
 
     @objc private func tick(_ link: CADisplayLink) {

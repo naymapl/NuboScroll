@@ -12,7 +12,7 @@ struct SettingsView: View {
                 MotionCard(model: model).frame(width: 400)
                 TryCard()
             }
-            .frame(height: 372)
+            .frame(height: 408)
             HStack(spacing: 14) {
                 ExclusionsCard(model: model).frame(width: 400)
                 GeneralCard(model: model, updater: updater)
@@ -109,6 +109,11 @@ private struct MotionCard: View {
                     }
                 }
                 MotionSliders(model: model)
+                Toggle("Naturalny kierunek rolki", isOn: Binding(
+                    get: { model.natural }, set: { model.setNatural($0) }))
+                    .toggleStyle(NuboToggleStyle())
+                    .font(.system(size: 13))
+                    .help("Treść podąża za palcem, jak na gładziku. Nie zmienia gładzika.")
             }
         }
     }

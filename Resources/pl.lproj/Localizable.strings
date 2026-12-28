@@ -19,6 +19,7 @@
 "Masz najnowszą wersję" = "Masz najnowszą wersję";
 "Masz wersję %@. Program sam uruchomi się ponownie." = "Masz wersję %@. Program sam uruchomi się ponownie.";
 "Najnowsze wydanie nie zawiera poprawnej aktualizacji." = "Najnowsze wydanie nie zawiera poprawnej aktualizacji.";
+"Naturalny kierunek rolki" = "Naturalny kierunek rolki";
 "Nie można podmienić aplikacji. Przenieś NuboScroll do folderu Aplikacje i spróbuj ponownie." = "Nie można podmienić aplikacji. Przenieś NuboScroll do folderu Aplikacje i spróbuj ponownie.";
 "Nie udało się" = "Nie udało się";
 "Nie udało się rozpakować aktualizacji." = "Nie udało się rozpakować aktualizacji.";
@@ -47,6 +48,7 @@
 "Strona %lld" = "Strona %lld";
 "Szybkość" = "Szybkość";
 "Teraz" = "Teraz";
+"Treść podąża za palcem, jak na gładziku. Nie zmienia gładzika." = "Treść podąża za palcem, jak na gładziku. Nie zmienia gładzika.";
 "Tu rolka działa po staremu, np. w grach." = "Tu rolka działa po staremu, np. w grach.";
 "Uruchamiaj przy logowaniu" = "Uruchamiaj przy logowaniu";
 "Ustawienia…" = "Ustawienia…";
